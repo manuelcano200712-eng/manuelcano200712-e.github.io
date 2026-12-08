@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Último Esfuerzo — Pre-ICFES Virtual | ¡Vamos pa' la U!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Diseñador: Space Grotesk (Títulos) + Plus Jakarta Sans (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#09090B',
+                        paper: '#FAF9F6',
+                        lime: {
+                            300: '#D9FF4D',
+                            400: '#CCFF00',
+                            500: '#B8E600',
+                        },
+                        cobalt: {
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 28s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'slow-zoom': 'slowZoom 22s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slowZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.07)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Patrón de cuadrícula sutil arquitectónica */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+        }
+        .bg-grid-dark {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        }
+        /* Degradado cinematográfico sobre la foto del campus universitario */
+        .hero-cinema-overlay {
+            background: linear-gradient(
+                105deg,
+                rgba(9, 9, 11, 0.94) 0%,
+                rgba(9, 9, 11, 0.84) 46%,
+                rgba(9, 9, 11, 0.48) 78%,
+                rgba(9, 9, 11, 0.65) 100%
+            );
+        }
+        @media (max-width: 1024px) {
+            .hero-cinema-overlay {
+                background: linear-gradient(
+                    180deg,
+                    rgba(9, 9, 11, 0.90) 0%,
+                    rgba(9, 9, 11, 0.80) 55%,
+                    rgba(9, 9, 11, 0.92) 100%
+                );
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Efecto Sticker Profesional (contorno blanco + sombra realista) */
+        .sticker-mascot {
+            filter: drop-shadow(0px 0px 2px #FFFFFF) drop-shadow(0px 0px 2px #FFFFFF) drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.45));
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .sticker-mascot:hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-lime-400 selection:text-ink overflow-x-hidden">
+
+    <!-- ================= BARRA DE NAVEGACIÓN FLOTANTE ================= -->
+    <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 pointer-events-none">
+        <div class="max-w-6xl mx-auto bg-ink/85 backdrop-blur-2xl border border-white/15 shadow-[0_12px_40px_rgb(0,0,0,0.35)] rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between pointer-events-auto transition-all">
+            <!-- Marca con Sticker Chigüiro (Sin fondo negro) -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-12 h-12 flex items-center justify-center shrink-0 js-mascot-slot"></div>
+                <div class="leading-none">
+                    <span class="font-display font-bold text-lg tracking-tight text-white block">Último Esfuerzo</span>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-lime-400">¡Vamos pa' la U!</span>
+                </div>
+            </a>
+
+            <!-- Links Desktop -->
+            <nav class="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+                <a href="#metodologia" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition">Método</a>
+                <a href="#guia-icfes" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition">Saber 11°</a>
+                <a href="#mini-quiz" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-ink bg-lime-400 hover:bg-lime-300 transition flex items-center gap-1.5 shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink animate-ping"></span> Simulacro Express
+                </a>
+                <a href="#planes" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition">Planes</a>
+                <a href="#faq" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 transition">FAQ</a>
+            </nav>
+
+            <!-- CTA Desktop -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="#inscripcion" class="bg-white hover:bg-lime-400 text-ink text-xs font-extrabold px-5 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm">
+                    <span>Separar cupo</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition" aria-label="Abrir menú">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-ink/95 backdrop-blur-2xl border border-white/15 rounded-2xl p-4 shadow-2xl pointer-events-auto space-y-1">
+            <a href="#metodologia" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10">Metodología Bento</a>
+            <a href="#guia-icfes" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10">Radiografía del ICFES</a>
+            <a href="#mini-quiz" class="mobile-link block px-4 py-3 rounded-xl text-sm font-bold text-ink bg-lime-400">Mini Simulacro (5 Preguntas)</a>
+            <a href="#planes" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10">Planes y Tarifas</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-white/10">Preguntas Frecuentes</a>
+            <div class="pt-2">
+                <a href="#inscripcion" class="mobile-link flex items-center justify-center gap-2 w-full bg-white text-ink font-extrabold py-3.5 rounded-xl text-sm">
+                    <span>Inscribirme ahora</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO FULL-BLEED CON IMAGEN UNIVERSITARIA ================= -->
+    <section class="relative min-h-[94vh] flex items-center pt-32 pb-20 sm:pt-36 sm:pb-24 bg-ink overflow-hidden">
+        <!-- Capa 1: Fotografía del Campus Universitario -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img 
+                id="hero-campus-img"
+                src="image_2a691e.jpg" 
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85';"
+                alt="Campus Universitario - Meta Último Esfuerzo Pre-ICFES" 
+                class="w-full h-full object-cover object-center animate-slow-zoom select-none"
+            />
+            <!-- Capa 2: Degradado cinematográfico de alto contraste -->
+            <div class="absolute inset-0 hero-cinema-overlay"></div>
+            <!-- Capa 3: Textura de rejilla sutil -->
+            <div class="absolute inset-0 bg-grid-dark opacity-60"></div>
+        </div>
+
+        <!-- Resplandor ambiental sutil -->
+        <div class="absolute -bottom-24 left-10 w-[420px] h-[420px] bg-lime-400/15 blur-[130px] rounded-full pointer-events-none z-0"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Columna Titular -->
+                <div class="lg:col-span-7 text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 shadow-lg mb-6">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-lime-400"></span>
+                        </span>
+                        <span class="text-xs font-bold tracking-wide uppercase text-white">Pre-ICFES 100% Virtual • Clases en Vivo</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold text-white tracking-tight leading-[1.04] mb-6 drop-shadow-sm">
+                        Tu <span class="relative inline-block text-ink">
+                            <span class="relative z-10 px-2.5">último esfuerzo</span>
+                            <span class="absolute inset-0 bg-lime-400 -rotate-1 z-0 rounded-lg shadow-lg shadow-lime-400/25"></span>
+                        </span> antes de entrar a la universidad.
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-zinc-200 leading-relaxed mb-8 max-w-xl font-normal">
+                        Prepara tu Saber 11° con estrategia real, simulacros cronometrados y mentores cercanos. Ese edificio te está esperando: <strong class="text-lime-400 font-bold">¡Vamos pa' la U!</strong>
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="#inscripcion" class="inline-flex items-center justify-center gap-3 bg-lime-400 hover:bg-lime-300 text-ink font-extrabold px-7 py-4 rounded-2xl shadow-xl shadow-lime-400/20 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            <span>Empezar mi preparación</span>
+                            <span class="w-6 h-6 rounded-lg bg-ink text-lime-400 flex items-center justify-center">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </span>
+                        </a>
+                        <a href="#mini-quiz" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-bold px-6 py-4 rounded-2xl transition text-sm sm:text-base">
+                            <i data-lucide="zap" class="w-4 h-4 text-lime-400"></i>
+                            <span>Probar Quiz de 5 Preguntas</span>
+                        </a>
+                    </div>
+
+                    <!-- Prueba Social / Métricas sobre cristal -->
+                    <div class="mt-10 pt-7 border-t border-white/15 grid grid-cols-3 gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-8">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-white">5 Áreas</p>
+                            <p class="text-[11px] font-semibold text-zinc-300 uppercase tracking-wider">Cobertura Saber 11°</p>
+                        </div>
+                        <div class="h-8 w-px bg-white/15 hidden sm:block"></div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-lime-400">En Vivo</p>
+                            <p class="text-[11px] font-semibold text-zinc-300 uppercase tracking-wider">+ Grabaciones 24/7</p>
+                        </div>
+                        <div class="h-8 w-px bg-white/15 hidden sm:block"></div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-white">+400 pts</p>
+                            <p class="text-[11px] font-semibold text-zinc-300 uppercase tracking-wider">Enfoque alto puntaje</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Visual (Tarjeta Glassmorphism + Mascota Oficial flotando) -->
+                <div class="lg:col-span-5">
+                <!-- Columna Visual (Tarjeta Glassmorphism + Sticker Chigüiro flotando sin marco negro) -->
+                <div class="lg:col-span-5">
+                    <div class="relative animate-float pt-6 sm:pt-0">
+                        <!-- Sticker Oficial Flotante en la esquina superior derecha -->
+                        <div class="relative sm:absolute sm:-top-20 sm:-right-8 z-20 flex items-center sm:block justify-end mb-2 sm:mb-0">
+                            <div class="relative inline-flex items-center gap-1">
+                                <!-- Burbuja de diálogo -->
+                                <div class="bg-lime-400 text-ink font-display font-bold text-xs px-3.5 py-2 rounded-2xl rounded-br-none shadow-xl border border-ink/10 whitespace-nowrap -mt-8">
+                                    ¡Meta +400! 🚀
+                                </div>
+                                <!-- Sticker Chigüiro Silueteado -->
+                                <div class="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center js-mascot-slot"></div>
+                            </div>
+                        </div>
+
+                        <!-- Halo luminoso -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-lime-400/40 via-cobalt-500/30 to-white/20 rounded-[32px] blur-md opacity-75"></div>
+                        
+                        <div class="relative bg-ink/75 backdrop-blur-2xl text-white rounded-[28px] p-6 sm:p-7 border border-white/15 shadow-2xl">
+                            <!-- Barra estilo ventana OS -->
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-[11px] font-mono text-zinc-300 bg-white/10 px-2.5 py-1 rounded-md border border-white/10 sm:mr-28">
+                                    aula.ultimoesfuerzo.co
+                                </span>
+                            </div>
+
+                            <!-- Bloque de sesión en vivo -->
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-4">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-lime-400">
+                                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span> Clase Magistral Hoy
+                                    </span>
+                                    <span class="text-xs text-zinc-300 font-mono">19:00 COL</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white mb-1">Lectura Crítica: Textos Discontinuos</h3>
+                                <p class="text-xs text-zinc-300">Técnicas de descarte rápido y análisis de infografías ICFES.</p>
+                            </div>
+
+                            <!-- Progreso simulado -->
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                                    <p class="text-[11px] text-zinc-300 uppercase font-semibold">Simulacro #03</p>
+                                    <p class="font-display text-2xl font-bold text-lime-400 mt-1">394<span class="text-xs text-zinc-400 font-sans">/500</span></p>
+                                    <p class="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
+                                        <i data-lucide="trending-up" class="w-3 h-3"></i> +42 pts vs inicial
+                                    </p>
+                                </div>
+                                <div class="bg-cobalt-600/90 border border-blue-400/30 rounded-2xl p-4 flex flex-col justify-between">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5 text-lime-300"></i>
+                                    <div>
+                                        <p class="font-display font-bold text-sm leading-tight">¡Vamos pa' la U!</p>
+                                        <p class="text-[11px] text-blue-100 mt-0.5">Tu cupo universitario</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Barra inferior -->
+                            <div class="flex items-center justify-between bg-white/5 rounded-xl px-4 py-3 border border-white/10">
+                                <div class="flex -space-x-2">
+                                    <div class="w-7 h-7 rounded-full bg-lime-400 text-ink font-bold text-xs flex items-center justify-center ring-2 ring-ink">S</div>
+                                    <div class="w-7 h-7 rounded-full bg-cobalt-500 text-white font-bold text-xs flex items-center justify-center ring-2 ring-ink">M</div>
+                                    <div class="w-7 h-7 rounded-full bg-amber-400 text-ink font-bold text-xs flex items-center justify-center ring-2 ring-ink">C</div>
+                                    <div class="w-7 h-7 rounded-full bg-zinc-700 text-white font-bold text-[10px] flex items-center justify-center ring-2 ring-ink">+45</div>
+                                </div>
+                                <span class="text-xs font-semibold text-zinc-200">Estudiantes conectados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CINTA ANIMADA (MARQUEE) ================= -->
+    <div class="bg-ink text-lime-400 py-3.5 border-y border-zinc-800 overflow-hidden select-none">
+        <div class="flex whitespace-nowrap animate-marquee font-display font-bold text-sm sm:text-base tracking-wider uppercase">
+            <div class="flex items-center gap-8 mx-4">
+                <span>★ ÚLTIMO ESFUERZO PRE-ICFES</span>
+                <span class="text-white">•</span>
+                <span>¡VAMOS PA' LA U!</span>
+                <span class="text-white">•</span>
+                <span>CLASES 100% EN VIVO</span>
+                <span class="text-white">•</span>
+                <span>SIMULACROS TIPO SABER 11°</span>
+                <span class="text-white">•</span>
+                <span>MATEMÁTICAS • LECTURA CRÍTICA • SOCIALES • CIENCIAS • INGLÉS</span>
+                <span class="text-white">•</span>
+            </div>
+            <div class="flex items-center gap-8 mx-4" aria-hidden="true">
+                <span>★ ÚLTIMO ESFUERZO PRE-ICFES</span>
+                <span class="text-white">•</span>
+                <span>¡VAMOS PA' LA U!</span>
+                <span class="text-white">•</span>
+                <span>CLASES 100% EN VIVO</span>
+                <span class="text-white">•</span>
+                <span>SIMULACROS TIPO SABER 11°</span>
+                <span class="text-white">•</span>
+                <span>MATEMÁTICAS • LECTURA CRÍTICA • SOCIALES • CIENCIAS • INGLÉS</span>
+                <span class="text-white">•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BENTO GRID: METODOLOGÍA Y SERVICIOS ================= -->
+    <section id="metodologia" class="py-20 sm:py-28 bg-paper">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cobalt-600 block mb-2">01 / Nuestra Propuesta</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight">
+                        Diseñado para que entiendas,<br class="hidden sm:block"> no para que memorices.
+                    </h2>
+                </div>
+                <p class="text-zinc-600 text-sm sm:text-base max-w-md font-medium">
+                    Olvídate de las clases aburridas de tablero. Nuestro ecosistema digital combina rigor académico con herramientas modernas.
+                </p>
+            </div>
+
+            <!-- Cuadrícula Bento Asimétrica -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <!-- Bloque Grande 1 (7 cols) -->
+                <div class="md:col-span-7 bg-white border border-zinc-200/90 rounded-[28px] p-7 sm:p-9 shadow-sm hover:border-ink/40 transition flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-ink text-lime-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="video" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-ink mb-3">Clases Virtuales en Vivo + Biblioteca Grabada</h3>
+                        <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                            Participa, activa tu micrófono y resuelve dudas en tiempo real. ¿Se te cruzó con el colegio o tuviste un imprevisto? Todas las sesiones quedan grabadas en alta definición para que repases cuando quieras.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-5 border-t border-zinc-100 flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-zinc-100 text-xs font-semibold text-zinc-700">Google Meet / Zoom</span>
+                        <span class="px-3 py-1 rounded-lg bg-zinc-100 text-xs font-semibold text-zinc-700">Pizarra Digital</span>
+                        <span class="px-3 py-1 rounded-lg bg-zinc-100 text-xs font-semibold text-zinc-700">Acceso 24/7</span>
+                    </div>
+                </div>
+
+                <!-- Bloque Destacado 2 (5 cols) -->
+                <div class="md:col-span-5 bg-ink text-white rounded-[28px] p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-lime-400/15 rounded-full blur-2xl"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-lime-400 text-ink flex items-center justify-center mb-6">
+                            <i data-lucide="timer" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-3">Simulacros Cronometrados</h3>
+                        <p class="text-zinc-300 text-sm leading-relaxed">
+                            Entrenamos tu mente para responder bajo presión (2 minutos por pregunta) con pruebas estructuradas exactamente igual al cuadernillo oficial del ICFES.
+                        </p>
+                    </div>
+                    <div class="mt-8 bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-zinc-400">Análisis punto por punto</span>
+                        <span class="px-2.5 py-1 rounded-md bg-lime-400 text-ink text-xs font-bold">Incluido</span>
+                    </div>
+                </div>
+
+                <!-- Bloque 3 (4 cols) -->
+                <div class="md:col-span-4 bg-cobalt-600 text-white rounded-[28px] p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center mb-5">
+                            <i data-lucide="crosshair" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-2">Técnicas de Descarte</h3>
+                        <p class="text-blue-100 text-sm leading-relaxed">
+                            Aprende a identificar las "opciones trampa" del examen y aumenta tu probabilidad de acierto incluso en preguntas difíciles.
+                        </p>
+                    </div>
+                    <p class="mt-6 text-xs font-bold uppercase tracking-wider text-lime-300">Estrategia pura →</p>
+                </div>
+
+                <!-- Bloque 4 (4 cols) -->
+                <div class="md:col-span-4 bg-white border border-zinc-200/90 rounded-[28px] p-7 flex flex-col justify-between hover:border-ink/40 transition">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink mb-2">Guías y Bancos PDF</h3>
+                        <p class="text-zinc-600 text-sm leading-relaxed">
+                            Material descargable resumido, mapas conceptuales y talleres semanales clasificados por competencias.
+                        </p>
+                    </div>
+                    <p class="mt-6 text-xs font-bold uppercase tracking-wider text-zinc-400">Material propio</p>
+                </div>
+
+                <!-- Bloque 5 (4 cols) -->
+                <div class="md:col-span-4 bg-lime-400 text-ink rounded-[28px] p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-ink text-lime-400 flex items-center justify-center mb-5">
+                            <i data-lucide="messages-square" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-2">Comunidad & Mentoría</h3>
+                        <p class="text-ink/80 text-sm font-medium leading-relaxed">
+                            Grupo privado de apoyo para resolver ejercicios entre semana y orientación sobre becas y admisión universitaria.
+                        </p>
+                    </div>
+                    <p class="mt-6 text-xs font-extrabold uppercase tracking-wider text-ink">¡Vamos pa' la U!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RADIOGRAFÍA DEL EXAMEN ICFES ================= -->
+    <section id="guia-icfes" class="py-20 sm:py-28 bg-white border-y border-zinc-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-cobalt-600 block mb-2">02 / Conoce las reglas del juego</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight mb-4">
+                    Radiografía de las Pruebas Saber 11°
+                </h2>
+                <p class="text-zinc-600 text-base sm:text-lg">
+                    Antes de presentar el examen, debes dominar cómo te califican. Selecciona cada área para ver qué evalúa y el consejo de nuestros tutores.
+                </p>
+            </div>
+
+            <!-- Barra de métricas rápidas del ICFES -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10">
+                <div class="bg-paper border border-zinc-200 rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Escala Global</span>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">0 — 500</p>
+                    <span class="text-xs text-zinc-500">Meta beca/admisión: +360</span>
+                </div>
+                <div class="bg-paper border border-zinc-200 rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Jornada</span>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">2 Sesiones</p>
+                    <span class="text-xs text-zinc-500">4h 30m mañana y tarde</span>
+                </div>
+                <div class="bg-paper border border-zinc-200 rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Preguntas</span>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">278 Total</p>
+                    <span class="text-xs text-zinc-500">Selección múltiple (A, B, C, D)</span>
+                </div>
+                <div class="bg-paper border border-zinc-200 rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Valor por Área</span>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-cobalt-600 mt-1">3x vs 1x</p>
+                    <span class="text-xs text-zinc-500">Inglés vale 1; las otras valen 3</span>
+                </div>
+            </div>
+
+            <!-- Selector Interactivo de Materias -->
+            <div class="bg-paper border border-zinc-200 rounded-[32px] p-3 sm:p-4">
+                <!-- Tabs -->
+                <div class="flex overflow-x-auto gap-2 pb-3 sm:pb-4 no-scrollbar" id="icfes-tabs">
+                    <button data-tab="matematicas" class="tab-btn flex-shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-ink text-lime-400 transition flex items-center gap-2 shadow-sm">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> Matemáticas
+                    </button>
+                    <button data-tab="lectura" class="tab-btn flex-shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-zinc-600 hover:bg-white transition flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> Lectura Crítica
+                    </button>
+                    <button data-tab="sociales" class="tab-btn flex-shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-zinc-600 hover:bg-white transition flex items-center gap-2">
+                        <i data-lucide="landmark" class="w-4 h-4"></i> Sociales y Ciudadanas
+                    </button>
+                    <button data-tab="ciencias" class="tab-btn flex-shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-zinc-600 hover:bg-white transition flex items-center gap-2">
+                        <i data-lucide="atom" class="w-4 h-4"></i> Ciencias Naturales
+                    </button>
+                    <button data-tab="ingles" class="tab-btn flex-shrink-0 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-zinc-600 hover:bg-white transition flex items-center gap-2">
+                        <i data-lucide="languages" class="w-4 h-4"></i> Inglés
+                    </button>
+                </div>
+
+                <!-- Contenido de Paneles -->
+                <div class="bg-white rounded-[24px] p-6 sm:p-10 border border-zinc-200/80">
+                    <!-- Matemáticas -->
+                    <div id="tab-matematicas" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-cobalt-600 text-white text-xs font-bold">50 Preguntas</span>
+                                <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold">Ponderación: 3x</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">Matemáticas y Razonamiento Cuantitativo</h3>
+                            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                                No es un examen de fórmulas imposibles: evalúa tu capacidad para leer gráficas, calcular porcentajes, entender geometría básica y validar procedimientos lógicos en situaciones cotidianas.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Interpretación</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Tablas, gráficos estadísticos y promedios.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Formulación</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Áreas, volúmenes, álgebra y probabilidad.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Argumentación</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Detectar errores en pasos matemáticos.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-ink text-white p-6 rounded-2xl">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-lime-400 text-ink text-[11px] font-extrabold uppercase mb-3">Pro-Tip Último Esfuerzo</span>
+                            <p class="text-sm text-zinc-200 leading-relaxed">
+                                "Antes de hacer una sola suma o multiplicación, lee los ejes X y Y de la gráfica. El 60% de la respuesta está en entender qué mide la tabla."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Lectura Crítica -->
+                    <div id="tab-lectura" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-bold">41 Preguntas</span>
+                                <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold">Ponderación: 3x</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">Lectura Crítica</h3>
+                            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                                La columna vertebral de toda la prueba. Si lees bien, subes tu puntaje en todas las demás materias. Evalúa textos filosóficos, literarios, periodísticos, cómics e infografías.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Nivel Literal</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Datos explícitos y vocabulario en contexto.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Nivel Inferencial</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Deducir tesis, conectores y relaciones.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Nivel Crítico</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Evaluar intención del autor y contraargumentos.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-ink text-white p-6 rounded-2xl">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-lime-400 text-ink text-[11px] font-extrabold uppercase mb-3">Pro-Tip Último Esfuerzo</span>
+                            <p class="text-sm text-zinc-200 leading-relaxed">
+                                "No respondas según lo que tú crees que es moralmente correcto; responde estrictamente según lo que afirma o implica el texto."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sociales -->
+                    <div id="tab-sociales" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold">50 Preguntas</span>
+                                <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold">Ponderación: 3x</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">Sociales y Ciudadanas</h3>
+                            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                                Evalúa tu comprensión de la Constitución Política de 1991, los derechos fundamentales, la historia reciente de Colombia y cómo analizar conflictos sociales desde distintos actores.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Pensamiento Social</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Estado Social de Derecho y ramas del poder.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Multiperspectivismo</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Posturas e intereses en conflictos sociales.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Pensamiento Sistémico</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Impactos políticos, económicos y ambientales.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-ink text-white p-6 rounded-2xl">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-lime-400 text-ink text-[11px] font-extrabold uppercase mb-3">Pro-Tip Último Esfuerzo</span>
+                            <p class="text-sm text-zinc-200 leading-relaxed">
+                                "Apréndete la diferencia entre Acción de Tutela, Acción Popular, Derecho de Petición y Habeas Corpus. Siempre salen en el examen."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Ciencias Naturales -->
+                    <div id="tab-ciencias" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">58 Preguntas</span>
+                                <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold">Ponderación: 3x</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">Ciencias Naturales</h3>
+                            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                                Une Biología, Química, Física y Ciencia, Tecnología y Sociedad (CTS). Más que memorizar la tabla periódica, te pide analizar experimentos, hipótesis y gráficos científicos.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Uso de Conceptos</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Ecosistemas, genética, materia y energía.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Explicación</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Dar razón científica de fenómenos naturales.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Indagación</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Variables, control y conclusiones de laboratorio.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-ink text-white p-6 rounded-2xl">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-lime-400 text-ink text-[11px] font-extrabold uppercase mb-3">Pro-Tip Último Esfuerzo</span>
+                            <p class="text-sm text-zinc-200 leading-relaxed">
+                                "En preguntas de experimentos, identifica qué cambia el científico (variable independiente) y qué mide al final (variable dependiente)."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Inglés -->
+                    <div id="tab-ingles" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">55 Preguntas</span>
+                                <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold">Ponderación: 1x</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">Inglés (Marco Común Europeo)</h3>
+                            <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                                Evalúa tu nivel desde A- hasta B+. Tiene 7 partes progresivas: empieza con avisos sencillos en lugares públicos y termina con comprensión inferencial de artículos.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Partes 1 a 3</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Avisos, definiciones y diálogos cortos.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Partes 4 y 5</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Completar textos y lectura literal.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-paper border border-zinc-200">
+                                    <p class="font-bold text-ink text-sm">Partes 6 y 7</p>
+                                    <p class="text-xs text-zinc-500 mt-1">Intención del autor y vocabulario avanzado.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-ink text-white p-6 rounded-2xl">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-lime-400 text-ink text-[11px] font-extrabold uppercase mb-3">Pro-Tip Último Esfuerzo</span>
+                            <p class="text-sm text-zinc-200 leading-relaxed">
+                                "No gastes demasiado tiempo traduciendo palabra por palabra en las partes 6 y 7; busca palabras clave (cognados) y conectores lógicos."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MINI QUIZ INTERACTIVO (CONSOLA DARK MODE) ================= -->
+    <section id="mini-quiz" class="py-20 sm:py-28 bg-ink bg-grid-dark text-white relative overflow-hidden">
+        <!-- Glow sutil -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-lime-400/10 blur-[120px] pointer-events-none"></div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="w-28 h-28 mx-auto mb-3 flex items-center justify-center js-mascot-slot"></div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-lime-400 font-bold text-xs uppercase tracking-widest mb-4">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i> 03 / Diagnóstico Rápido
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                    Mini Simulacro <span class="text-lime-400">Saber 11°</span>
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    5 preguntas reales (1 por cada materia). Nuestro guía oficial te acompaña y explica cada respuesta.
+                </p>
+            </div>
+
+            <!-- Consola del Quiz -->
+            <div class="bg-zinc-900/90 backdrop-blur-md border border-zinc-800 rounded-[32px] shadow-2xl overflow-hidden">
+                <!-- Header de la consola -->
+                <div class="px-6 py-4 bg-zinc-950/80 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-subject-badge" class="px-3 py-1 rounded-lg bg-cobalt-600 text-xs font-bold uppercase tracking-wider text-white">
+                            Matemáticas
+                        </span>
+                        <span id="quiz-progress-text" class="text-xs font-mono text-zinc-400">
+                            01 / 05
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-lg text-xs font-bold text-lime-400">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        <span>Puntos: <span id="quiz-score-live">0</span>/5</span>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso -->
+                <div class="w-full bg-zinc-800 h-1">
+                    <div id="quiz-progress-bar" class="bg-lime-400 h-1 transition-all duration-300" style="width: 20%"></div>
+                </div>
+
+                <!-- Vista de Pregunta -->
+                <div id="quiz-question-view" class="p-6 sm:p-10">
+                    <!-- Enunciado / Contexto -->
+                    <div id="quiz-context-box" class="bg-zinc-950/70 border border-zinc-800 border-l-4 border-l-lime-400 p-4 sm:p-5 rounded-2xl mb-6 text-sm text-zinc-300 leading-relaxed">
+                        <!-- Texto por JS -->
+                    </div>
+
+                    <h3 id="quiz-question-text" class="font-display text-lg sm:text-xl font-bold text-white mb-6 leading-snug">
+                        <!-- Pregunta por JS -->
+                    </h3>
+
+                    <!-- Opciones A, B, C, D -->
+                    <div id="quiz-options-container" class="space-y-3">
+                        <!-- Opciones por JS -->
+                    </div>
+
+                    <!-- Explicación Pedagógica -->
+                    <div id="quiz-feedback-box" class="hidden mt-6 p-5 rounded-2xl border text-sm leading-relaxed">
+                        <div class="flex items-start gap-3">
+                            <div id="quiz-feedback-icon" class="mt-0.5 shrink-0"></div>
+                            <div>
+                                <p id="quiz-feedback-title" class="font-bold text-base mb-1"></p>
+                                <p id="quiz-feedback-explanation" class="text-zinc-300"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Siguiente -->
+                    <div class="mt-8 flex justify-end">
+                        <button id="quiz-next-btn" disabled class="inline-flex items-center gap-2 bg-lime-400 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed hover:bg-lime-300 text-ink font-extrabold px-6 py-3.5 rounded-xl transition text-sm">
+                            <span id="quiz-next-text">Siguiente Pregunta</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vista de Resultados Finales -->
+                <div id="quiz-result-view" class="hidden p-8 sm:p-12 text-center">
+                    <div class="w-32 h-32 flex items-center justify-center mx-auto mb-4 js-mascot-slot"></div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-lime-400">Resultado del Diagnóstico</span>
+                    <h3 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">
+                        Lograste <span id="quiz-final-score" class="text-lime-400">0</span> de 5 aciertos
+                    </h3>
+                    <p id="quiz-final-message" class="text-zinc-400 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed"></p>
+
+                    <div id="quiz-summary-badges" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <button id="quiz-restart-btn" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold transition text-sm">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Repetir Mini Simulacro</span>
+                        </button>
+                        <a href="#inscripcion" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-ink font-extrabold transition text-sm">
+                            <span>Quiero subir mi puntaje</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PLANES Y TARIFAS ================= -->
+    <section id="planes" class="py-20 sm:py-28 bg-paper">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-cobalt-600 block mb-2">04 / Inversión</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight mb-4">
+                    Planes claros, sin letra pequeña.
+                </h2>
+                <p class="text-zinc-600 text-sm sm:text-base">
+                    Elige el nivel de acompañamiento que necesitas para llegar seguro el día de la prueba.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <!-- Plan 1 -->
+                <div class="bg-white border border-zinc-200 rounded-[28px] p-8 flex flex-col justify-between hover:border-ink/40 transition">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Autoestudio</span>
+                        <h3 class="font-display text-2xl font-bold text-ink mt-1">Plan Simulacros</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Mide tu nivel real y practica con material actualizado.</p>
+                        
+                        <div class="my-7 pb-7 border-b border-zinc-100">
+                            <span class="font-display text-4xl font-bold text-ink">$60.000</span>
+                            <span class="text-xs font-semibold text-zinc-400">COP / pago único</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-zinc-600 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>4 Simulacros completos tipo ICFES</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>Reporte analítico por competencia</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>Guías digitales PDF de las 5 áreas</span>
+                            </li>
+                            <li class="flex items-center gap-2.5 text-zinc-400">
+                                <i data-lucide="minus" class="w-4 h-4 shrink-0"></i>
+                                <span>Sin clases virtuales en vivo</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#inscripcion" onclick="seleccionarPlan('Plan Simulacros')" class="block w-full text-center py-3.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-ink font-bold text-sm transition">
+                        Elegir Simulacros
+                    </a>
+                </div>
+
+                <!-- Plan 2 (Estrella) -->
+                <div class="bg-ink text-white rounded-[28px] p-8 flex flex-col justify-between shadow-2xl relative border-2 border-ink">
+                    <div class="absolute -top-3.5 right-6 bg-lime-400 text-ink text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                        Recomendado
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-lime-400">Experiencia Completa</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-1">Pre-ICFES Completo</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Clases en vivo, simulacros y comunidad de estudio.</p>
+                        
+                        <div class="my-7 pb-7 border-b border-zinc-800">
+                            <span class="font-display text-4xl font-bold text-white">$180.000</span>
+                            <span class="text-xs font-semibold text-zinc-400">COP / curso total</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-zinc-200 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-lime-400 shrink-0"></i>
+                                <span><strong>Clases 100% en vivo</strong> (5 áreas)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-lime-400 shrink-0"></i>
+                                <span>Grabaciones disponibles 24/7</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-lime-400 shrink-0"></i>
+                                <span>6 Simulacros + retroalimentación</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-lime-400 shrink-0"></i>
+                                <span>Grupo privado con los profesores</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-lime-400 shrink-0"></i>
+                                <span>Taller de manejo de tiempo y ansiedad</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#inscripcion" onclick="seleccionarPlan('Pre-ICFES Completo')" class="block w-full text-center py-4 rounded-xl bg-lime-400 hover:bg-lime-300 text-ink font-extrabold text-sm transition shadow-lg shadow-lime-400/10">
+                        Inscribirme al Curso →
+                    </a>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="bg-white border border-zinc-200 rounded-[28px] p-8 flex flex-col justify-between hover:border-ink/40 transition">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cobalt-600">Alto Rendimiento</span>
+                        <h3 class="font-display text-2xl font-bold text-ink mt-1">Intensivo + Tutoría</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Para aspirantes a carreras de alta demanda y becas.</p>
+                        
+                        <div class="my-7 pb-7 border-b border-zinc-100">
+                            <span class="font-display text-4xl font-bold text-ink">$260.000</span>
+                            <span class="text-xs font-semibold text-zinc-400">COP / curso total</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-zinc-600 mb-8">
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>Todo el <strong>Pre-ICFES Completo</strong></span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>4 tutorías personalizadas (1 a 1)</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>Ruta de estudio según tu diagnóstico</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-cobalt-600 shrink-0"></i>
+                                <span>Asesoría de admisión universitaria</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#inscripcion" onclick="seleccionarPlan('Plan Intensivo + Tutoría')" class="block w-full text-center py-3.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-ink font-bold text-sm transition">
+                        Elegir Intensivo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PREGUNTAS FRECUENTES ================= -->
+    <section id="faq" class="py-20 sm:py-24 bg-white border-t border-zinc-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-cobalt-600 block mb-2">05 / Dudas Frecuentes</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink tracking-tight">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="divide-y divide-zinc-200 border-y border-zinc-200">
+                <div class="py-5">
+                    <button class="faq-toggle w-full text-left flex justify-between items-center gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-cobalt-600 transition">
+                        <span>¿Qué necesito para conectarme a las clases virtuales?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-ink transition-transform duration-200 shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+                    <div class="faq-answer hidden pt-3 text-sm text-zinc-600 leading-relaxed pr-10">
+                        Solo necesitas un celular, tablet o computador con conexión a internet. Usamos Google Meet o Zoom y todo el material se comparte en formato digital ligero para que puedas verlo desde cualquier dispositivo.
+                    </div>
+                </div>
+
+                <div class="py-5">
+                    <button class="faq-toggle w-full text-left flex justify-between items-center gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-cobalt-600 transition">
+                        <span>¿Qué pasa si falto a una clase en vivo?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-ink transition-transform duration-200 shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+                    <div class="faq-answer hidden pt-3 text-sm text-zinc-600 leading-relaxed pr-10">
+                        Todas las clases se graban y se suben el mismo día a nuestra aula virtual. Podrás verlas cuantas veces quieras y dejar tus preguntas en el grupo de WhatsApp de cada materia.
+                    </div>
+                </div>
+
+                <div class="py-5">
+                    <button class="faq-toggle w-full text-left flex justify-between items-center gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-cobalt-600 transition">
+                        <span>¿Puedo entrar si estoy en grado 10° o si ya me gradué?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-ink transition-transform duration-200 shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+                    <div class="faq-answer hidden pt-3 text-sm text-zinc-600 leading-relaxed pr-10">
+                        ¡Claro que sí! Tenemos estudiantes de grado 10° que quieren tomar ventaja, estudiantes de 11° (Calendario A y B) y egresados que buscan mejorar su puntaje para entrar a la carrera de sus sueños.
+                    </div>
+                </div>
+
+                <div class="py-5">
+                    <button class="faq-toggle w-full text-left flex justify-between items-center gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-cobalt-600 transition">
+                        <span>¿Qué medios de pago aceptan?</span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-ink transition-transform duration-200 shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </span>
+                    </button>
+                    <div class="faq-answer hidden pt-3 text-sm text-zinc-600 leading-relaxed pr-10">
+                        Aceptamos transferencias por Nequi, Daviplata, Bancolombia y PSE. Además, en los planes completos puedes pagar en dos cuotas sin intereses.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FORMULARIO DE INSCRIPCIÓN ================= -->
+    <section id="inscripcion" class="py-20 sm:py-28 bg-paper">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-ink text-white rounded-[36px] p-6 sm:p-12 lg:p-14 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden">
+                <!-- Decoración -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-lime-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Info Izquierda -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-24 h-24 shrink-0 flex items-center justify-center js-mascot-slot"></div>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-lime-400 text-ink text-xs font-extrabold uppercase tracking-wider mb-1.5">
+                                ¡Vamos pa' la U!
+                            </span>
+                            <p class="text-xs text-zinc-400 font-medium">Tu equipo de preparación virtual te espera.</p>
+                        </div>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+                        Da el primer paso hoy mismo.
+                    </h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Regístrate para enviarte el cronograma de clases, una sesión de prueba gratuita y resolver todas tus inquietudes por WhatsApp.
+                    </p>
+
+                    <div class="space-y-3 pt-2 text-sm text-zinc-300">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-lime-400 shrink-0">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <span>+57 300 000 0000</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-lime-400 shrink-0">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <span>hola@ultimoesfuerzo.co</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <a href="https://wa.me/573000000000?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20el%20Pre-ICFES%20%C3%9Altimo%20Esfuerzo.%20%C2%A1Vamos%20pa'%20la%20U!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-emerald-500 hover:bg-emerald-400 text-ink font-extrabold py-3.5 px-5 rounded-2xl transition text-sm">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Escribir directo al WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulario Derecha -->
+                <div class="lg:col-span-7 bg-white text-ink rounded-[28px] p-6 sm:p-8">
+                    <h3 class="font-display text-xl font-bold mb-5">Reserva tu cupo</h3>
+
+                    <form id="registro-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nombre" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Nombre completo *</label>
+                                <input type="text" id="nombre" required placeholder="Ej. Valentina Gómez" class="w-full px-4 py-3 rounded-xl bg-paper border border-zinc-300 focus:border-ink focus:ring-2 focus:ring-lime-400 outline-none text-sm font-medium transition">
+                            </div>
+                            <div>
+                                <label for="whatsapp" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Tu WhatsApp *</label>
+                                <input type="tel" id="whatsapp" required placeholder="Ej. 312 456 7890" class="w-full px-4 py-3 rounded-xl bg-paper border border-zinc-300 focus:border-ink focus:ring-2 focus:ring-lime-400 outline-none text-sm font-medium transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="grado" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Grado actual</label>
+                                <select id="grado" class="w-full px-4 py-3 rounded-xl bg-paper border border-zinc-300 focus:border-ink focus:ring-2 focus:ring-lime-400 outline-none text-sm font-medium transition">
+                                    <option value="11-A">Grado 11° (Calendario A)</option>
+                                    <option value="11-B">Grado 11° (Calendario B)</option>
+                                    <option value="10">Grado 10°</option>
+                                    <option value="Egresado">Ya me gradué</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="plan-select" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Plan elegido</label>
+                                <select id="plan-select" class="w-full px-4 py-3 rounded-xl bg-paper border border-zinc-300 focus:border-ink focus:ring-2 focus:ring-lime-400 outline-none text-sm font-medium transition">
+                                    <option value="Pre-ICFES Completo">Pre-ICFES Completo ($180.000)</option>
+                                    <option value="Plan Simulacros">Plan Simulacros ($60.000)</option>
+                                    <option value="Plan Intensivo + Tutoría">Intensivo + Tutoría ($260.000)</option>
+                                    <option value="Clase de Prueba">Clase de prueba gratis</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="mensaje" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">¿Qué carrera quieres estudiar? (Opcional)</label>
+                            <textarea id="mensaje" rows="2" placeholder="Ej. Ingeniería de Sistemas en la Nacional..." class="w-full px-4 py-3 rounded-xl bg-paper border border-zinc-300 focus:border-ink focus:ring-2 focus:ring-lime-400 outline-none text-sm font-medium transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-ink hover:bg-zinc-800 text-white font-bold py-4 px-6 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow-lg">
+                            <span>Enviar mis datos</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-lime-400"></i>
+                        </button>
+                    </form>
+
+                    <!-- Confirmación -->
+                    <div id="form-success" class="hidden p-6 bg-lime-400/20 border border-lime-500 rounded-2xl text-ink">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-ink text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg">¡Listo, ya estás en nuestra lista!</h4>
+                                <p id="success-text" class="text-sm text-zinc-700 mt-1 leading-relaxed"></p>
+                                <button type="button" onclick="resetForm()" class="mt-4 text-xs font-extrabold uppercase tracking-wider underline hover:text-cobalt-600">
+                                    Registrar otro estudiante
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER EDITORIAL ================= -->
+    <footer class="bg-ink text-zinc-400 py-12 border-t border-zinc-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 flex items-center justify-center shrink-0 js-mascot-slot"></div>
+                <div>
+                    <span class="font-display font-bold text-white block leading-none">Último Esfuerzo</span>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-lime-400">¡Vamos pa' la U!</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-zinc-500 text-center">
+                © 2026 Último Esfuerzo Pre-ICFES Virtual • Todos los derechos reservados.
+            </p>
+
+            <div class="flex items-center gap-6 text-xs font-semibold">
+                <a href="#metodologia" class="hover:text-lime-400 transition">Método</a>
+                <a href="#guia-icfes" class="hover:text-lime-400 transition">Saber 11°</a>
+                <a href="#mini-quiz" class="hover:text-lime-400 transition">Mini Quiz</a>
+                <a href="#planes" class="hover:text-lime-400 transition">Planes</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= LÓGICA INTERACTIVA ================= -->
+    <script>
+        // Renderizar la mascota oficial (chiguiro mascota.webp) como sticker limpio para todos los visitantes
+        const MASCOT_SRC = 'chiguiro mascota.webp';
+
+        function renderMascotSlots() {
+            document.querySelectorAll('.js-mascot-slot').forEach(slot => {
+                slot.innerHTML = `
+                    <img 
+                        src="${MASCOT_SRC}" 
+                        alt="Mascota Oficial Último Esfuerzo" 
+                        class="w-full h-full object-contain sticker-mascot select-none"
+                        onerror="this.style.visibility='hidden'"
+                    />
+                `;
+            });
+        }
+
+        renderMascotSlots();
+
+        lucide.createIcons();
+
+        // 1. Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Tabs de Áreas ICFES
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+
+                tabButtons.forEach(b => {
+                    b.classList.remove('bg-ink', 'text-lime-400', 'shadow-sm');
+                    b.classList.add('text-zinc-600', 'hover:bg-white');
+                });
+
+                btn.classList.remove('text-zinc-600', 'hover:bg-white');
+                btn.classList.add('bg-ink', 'text-lime-400', 'shadow-sm');
+
+                tabPanels.forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== `tab-${targetTab}`);
+                });
+            });
+        });
+
+        // 3. FAQ Acordeón
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const answer = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.faq-icon');
+                if (answer) answer.classList.toggle('hidden');
+                if (icon) icon.classList.toggle('rotate-45');
+            });
+        });
+
+        // 4. Autocompletar Plan
+        function seleccionarPlan(nombrePlan) {
+            const select = document.getElementById('plan-select');
+            if (select) select.value = nombrePlan;
+        }
+
+        // 5. Formulario
+        const form = document.getElementById('registro-form');
+        const successBox = document.getElementById('form-success');
+        const successText = document.getElementById('success-text');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const plan = document.getElementById('plan-select').value;
+
+            successText.textContent = `¡Hola ${nombre}! Recibimos tu solicitud para "${plan}". En breve te escribiremos al ${whatsapp} con los horarios y el enlace a tu clase de prueba. ¡Vamos pa' la U!`;
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+        });
+
+        function resetForm() {
+            form.reset();
+            successBox.classList.add('hidden');
+            form.classList.remove('hidden');
+        }
+
+        // 6. Mini Quiz Interactivo (5 Preguntas)
+        const quizData = [
+            {
+                materia: "Matemáticas",
+                badgeColor: "bg-cobalt-600",
+                contexto: "En una tienda virtual de tecnología, un portátil tiene un precio original de $2.000.000. Durante el fin de semana tiene un descuento del 20%, pero al finalizar la compra se cobra un envío fijo de $30.000.",
+                pregunta: "¿Cuál es el valor total que debe pagar un cliente por el portátil con envío incluido?",
+                opciones: [
+                    { letra: "A", texto: "$1.600.000" },
+                    { letra: "B", texto: "$1.630.000" },
+                    { letra: "C", texto: "$1.970.000" },
+                    { letra: "D", texto: "$1.570.000" }
+                ],
+                correcta: 1,
+                explicacion: "El 20% de $2.000.000 equivale a $400.000 de descuento ($1.600.000). Al sumar los $30.000 del envío fijo, el total a pagar es $1.630.000."
+            },
+            {
+                materia: "Lectura Crítica",
+                badgeColor: "bg-purple-600",
+                contexto: "«Aunque las redes sociales han democratizado el acceso a la información, también han facilitado la propagación de noticias falsas, pues muchos usuarios comparten titulares llamativos sin verificar la fuente ni leer el contenido completo».",
+                pregunta: "Según el fragmento anterior, ¿cuál es una consecuencia de no verificar las fuentes en redes sociales?",
+                opciones: [
+                    { letra: "A", texto: "La eliminación total de los medios de comunicación tradicionales." },
+                    { letra: "B", texto: "La difusión rápida de información falsa o no confirmada." },
+                    { letra: "C", texto: "El aumento en el costo de acceso a internet para los usuarios." },
+                    { letra: "D", texto: "La prohibición de compartir titulares llamativos en plataformas digitales." }
+                ],
+                correcta: 1,
+                explicacion: "En el nivel literal de lectura, el texto señala directamente que compartir sin verificar facilita 'la propagación de noticias falsas'."
+            },
+            {
+                materia: "Sociales y Ciudadanas",
+                badgeColor: "bg-amber-600",
+                contexto: "Un ciudadano presenta una solicitud respetuosa ante una entidad pública pidiendo información sobre el estado de un trámite administrativo, pero pasan más de 20 días hábiles sin recibir ninguna respuesta.",
+                pregunta: "De acuerdo con la Constitución Política de Colombia de 1991, ¿qué mecanismo puede interponer el ciudadano para proteger su derecho fundamental de petición?",
+                opciones: [
+                    { letra: "A", texto: "Un Referendo Constitucional." },
+                    { letra: "B", texto: "Una Acción de Tutela." },
+                    { letra: "C", texto: "Un Cabildo Abierto." },
+                    { letra: "D", texto: "Una Moción de Censura." }
+                ],
+                correcta: 1,
+                explicacion: "La Acción de Tutela (Art. 86 de la Constitución) protege de forma inmediata los derechos fundamentales, incluido el Derecho de Petición, cuando no se responde en los plazos de ley."
+            },
+            {
+                materia: "Ciencias Naturales",
+                badgeColor: "bg-emerald-600",
+                contexto: "Un grupo de estudiantes quiere comprobar si la cantidad de luz solar afecta el crecimiento de una planta de frijol. Para ello, siembran dos semillas iguales en la misma tierra y les dan la misma cantidad de agua, pero dejan una cerca de la ventana y otra dentro de una caja oscura.",
+                pregunta: "En este experimento, ¿cuál es la variable independiente (la que los estudiantes modifican intencionalmente)?",
+                opciones: [
+                    { letra: "A", texto: "La altura final que alcanza cada planta de frijol." },
+                    { letra: "B", texto: "La cantidad de agua que reciben las semillas." },
+                    { letra: "C", texto: "La exposición a la luz solar de cada planta." },
+                    { letra: "D", texto: "El tipo de tierra utilizada en las macetas." }
+                ],
+                correcta: 2,
+                explicacion: "La variable independiente es aquella que el investigador manipula para observar su efecto (la luz solar). La altura de la planta es la variable dependiente."
+            },
+            {
+                materia: "Inglés",
+                badgeColor: "bg-rose-600",
+                contexto: "Parte 1 (Avisos): Observa el siguiente letrero en un lugar público:\n«PLEASE DO NOT FEED THE ANIMALS»",
+                pregunta: "¿Dónde es más probable encontrar este aviso?",
+                opciones: [
+                    { letra: "A", texto: "In a library" },
+                    { letra: "B", texto: "At a zoo" },
+                    { letra: "C", texto: "In a bank" },
+                    { letra: "D", texto: "At a hospital" }
+                ],
+                correcta: 1,
+                explicacion: "'Please do not feed the animals' significa 'Por favor no alimente a los animales', un aviso clásico en un zoológico ('At a zoo')."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
+        let userResults = [];
+
+        const subjectBadge = document.getElementById('quiz-subject-badge');
+        const progressText = document.getElementById('quiz-progress-text');
+        const progressBar = document.getElementById('quiz-progress-bar');
+        const liveScoreEl = document.getElementById('quiz-score-live');
+        const contextBox = document.getElementById('quiz-context-box');
+        const questionText = document.getElementById('quiz-question-text');
+        const optionsContainer = document.getElementById('quiz-options-container');
+        const feedbackBox = document.getElementById('quiz-feedback-box');
+        const feedbackIcon = document.getElementById('quiz-feedback-icon');
+        const feedbackTitle = document.getElementById('quiz-feedback-title');
+        const feedbackExplanation = document.getElementById('quiz-feedback-explanation');
+        const nextBtn = document.getElementById('quiz-next-btn');
+        const nextBtnText = document.getElementById('quiz-next-text');
+        const questionView = document.getElementById('quiz-question-view');
+        const resultView = document.getElementById('quiz-result-view');
+        const restartBtn = document.getElementById('quiz-restart-btn');
+
+        function renderQuizQuestion() {
+            answeredCurrent = false;
+            const q = quizData[currentQuestionIndex];
+
+            subjectBadge.textContent = q.materia;
+            subjectBadge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider text-white ${q.badgeColor}`;
+            progressText.textContent = `0${currentQuestionIndex + 1} / 0${quizData.length}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
+
+            contextBox.innerText = q.contexto;
+            questionText.textContent = q.pregunta;
+
+            feedbackBox.classList.add('hidden');
+            nextBtn.disabled = true;
+            nextBtnText.textContent = currentQuestionIndex === quizData.length - 1 ? "Ver Resultado Final" : "Siguiente Pregunta";
+
+            optionsContainer.innerHTML = '';
+            q.opciones.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-option-btn w-full text-left p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800 hover:border-lime-400/70 hover:bg-zinc-800/80 transition flex items-center gap-4 group';
+                btn.innerHTML = `
+                    <span class="option-letter w-9 h-9 rounded-xl bg-zinc-800 group-hover:bg-lime-400 text-zinc-300 group-hover:text-ink font-display font-bold text-sm flex items-center justify-center shrink-0 transition">
+                        ${opt.letra}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium text-zinc-200">${opt.texto}</span>
+                `;
+                btn.addEventListener('click', () => handleOptionSelect(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleOptionSelect(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correcta;
+            const optionButtons = optionsContainer.querySelectorAll('.quiz-option-btn');
+
+            if (isCorrect) {
+                quizScore++;
+                liveScoreEl.textContent = quizScore;
+            }
+
+            userResults.push({ materia: q.materia, correcta: isCorrect });
+
+            optionButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-lime-400/70', 'hover:bg-zinc-800/80');
+                const letterBadge = btn.querySelector('.option-letter');
+
+                if (idx === q.correcta) {
+                    btn.classList.remove('border-zinc-800', 'bg-zinc-950/60');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-950/50');
+                    letterBadge.classList.remove('bg-zinc-800', 'text-zinc-300');
+                    letterBadge.classList.add('bg-emerald-500', 'text-ink');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-zinc-800', 'bg-zinc-950/60');
+                    btn.classList.add('border-rose-500', 'bg-rose-950/50');
+                    letterBadge.classList.remove('bg-zinc-800', 'text-zinc-300');
+                    letterBadge.classList.add('bg-rose-500', 'text-white');
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            });
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-950/40', 'border-emerald-500/40', 'bg-rose-950/40', 'border-rose-500/40');
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-950/40', 'border-emerald-500/40');
+                feedbackIcon.innerHTML = `<i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-400"></i>`;
+                feedbackTitle.textContent = "¡Punto asegurado!";
+                feedbackTitle.className = "font-display font-bold text-base mb-1 text-emerald-400";
+            } else {
+                feedbackBox.classList.add('bg-rose-950/40', 'border-rose-500/40');
+                feedbackIcon.innerHTML = `<i data-lucide="x-circle" class="w-6 h-6 text-rose-400"></i>`;
+                feedbackTitle.textContent = `Incorrecto — La clave es la ${q.opciones[q.correcta].letra}`;
+                feedbackTitle.className = "font-display font-bold text-base mb-1 text-rose-400";
+            }
+            feedbackExplanation.textContent = q.explicacion;
+            lucide.createIcons();
+
+            nextBtn.disabled = false;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        });
+
+        function showQuizResults() {
+            questionView.classList.add('hidden');
+            resultView.classList.remove('hidden');
+
+            document.getElementById('quiz-final-score').textContent = quizScore;
+            const finalMessage = document.getElementById('quiz-final-message');
+
+            if (quizScore === 5) {
+                finalMessage.textContent = "¡Puntaje perfecto! Tienes bases muy sólidas en las 5 áreas. Con nuestros simulacros avanzados vas directo por una beca o admisión.";
+            } else if (quizScore >= 3) {
+                finalMessage.textContent = "¡Muy buen arranque! Ya tienes buena intuición; puliendo las técnicas de descarte en nuestras clases en vivo vas a disparar tu puntaje global.";
+            } else {
+                finalMessage.textContent = "¡Excelente momento para empezar! Este diagnóstico te muestra exactamente dónde enfocarte. En Último Esfuerzo te llevamos paso a paso.";
+            }
+
+            const summaryBadges = document.getElementById('quiz-summary-badges');
+            summaryBadges.innerHTML = '';
+            userResults.forEach(res => {
+                const badge = document.createElement('span');
+                badge.className = res.correcta
+                    ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
+                    : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 border border-rose-500/30 text-rose-300';
+                badge.innerHTML = `
+                    <i data-lucide="${res.correcta ? 'check' : 'x'}" class="w-3.5 h-3.5"></i>
+                    ${res.materia}
+                `;
+                summaryBadges.appendChild(badge);
+            });
+            lucide.createIcons();
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            userResults = [];
+            liveScoreEl.textContent = '0';
+            resultView.classList.add('hidden');
+            questionView.classList.remove('hidden');
+            renderQuizQuestion();
+        });
+
+        renderQuizQuestion();
+    </script>
+</body>
+</html>
